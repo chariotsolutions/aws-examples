@@ -1,0 +1,25 @@
+AWSTemplateFormatVersion:               "2010-09-09"
+Description:                            "Create a role that allows read-only access to S3"
+
+Parameters:
+
+  RoleName:
+    Description:                        "Name of the role to create"
+    Type:                               "String"
+    Default:                            "my_role"
+
+Resources:
+
+  MyRole:
+    Type:                               "AWS::IAM::Role"
+    Properties:
+      RoleName:                         !Ref RoleName
+      AssumeRolePolicyDocument:
+        Version:                        "2012-10-17"
+        Statement:
+          Effect:                       "Allow"
+          Principal:
+            AWS:                        !Ref AWS::AccountId
+          Action:                       "sts:AssumeRole"
+      ManagedPolicyArns:
+        -                               "arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess"
