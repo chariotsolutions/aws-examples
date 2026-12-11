@@ -31,7 +31,7 @@ Parameters:
   StaticContentSource:
     Description:                        "Base URL for content that's not handled by the Lambda"
     Type:                               "String"
-    Default:                            "http://example.com"
+    Default:                            "https://github.com"
 
 
 Resources:
