@@ -98,12 +98,22 @@ that I used while writing this post.
                                   --capabilities CAPABILITY_NAMED_IAM
   ```
 
-  The output from this command will include the stack ARN (which is required for subsequent operations).
+  The output from this command includes the stack ARN (which is required for subsequent operations).
 
+
+* List all of your stacks
+
+  In case you forgot the ARN of the stack you're working on, or are building several at
+  the same time.
+
+  ```
+  aws cloudformation describe-stacks --output table --query 'Stacks[].[StackName,StackId]'
+  ```
 
 * Describe CloudFormation stack events.
 
-  This is useful when a stack fails to deploy or update.
+  This is useful when a stack fails to deploy or update, but you can also use it to watch
+  youd stack build (although the emulator builds most stacks within a few seconds).
 
   ```
   aws cloudformation describe-stack-events --stack-name "STACK_ARN" \
@@ -127,7 +137,6 @@ that I used while writing this post.
   aws cloudformation delete-stack --stack-name "STACK_ARN"
   ```
 
-
 * List subnets.
 
   You need to run this before deploying the RDS stack, because it requires the VPC ID and
@@ -141,9 +150,9 @@ that I used while writing this post.
 
   You also need to run this before deploying the RDS stack.
 
-  The emulator only supports a limited number of engine versions (which is strange, given that it's not
-  really running a database). If you pick an unsupported version, the stack deploy will fail, so it's
-  worth running this beforehand.
+  The emulator only supports a limited number of engine versions (which is strange, given that it's
+  emulating the chosen database engine). If you pick an unsupported version, the stack deploy will
+  fail, so it's worth running this beforehand.
 
   ```
   aws rds describe-db-engine-versions --engine mysql --query 'DBEngineVersions[*].EngineVersion'
