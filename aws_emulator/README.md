@@ -49,6 +49,12 @@ Without the Console, and can be difficult to see the effect of your actions. The
 the [CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) commands
 that I used while writing this post.
 
+* List all roles.
+
+  ```
+  aws iam list-roles --output table --query 'Roles[].[RoleName,Arn]'
+  ```  
+
 * Create a stack.
 
   If you don't want to use the `cf-deploy` tool, you can use the CLI. You'll need to explicitly

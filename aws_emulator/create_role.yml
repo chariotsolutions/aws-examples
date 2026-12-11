@@ -23,3 +23,9 @@ Resources:
           Action:                       "sts:AssumeRole"
       ManagedPolicyArns:
         -                               "arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess"
+
+Outputs:
+
+  MyRoleArn:
+    Description:                        !Sub "ARN of the role created by stack ${AWS::StackName}"
+    Value:                              !GetAtt MyRole.Arn
