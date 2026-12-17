@@ -83,7 +83,7 @@ that I used while writing this post.
     {
       "ParameterKey": "MySQLPatchVersion",
       "ParameterValue": "4"
-    },
+    }
   ]
   ```
 
